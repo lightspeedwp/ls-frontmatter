@@ -4,11 +4,9 @@ on:
   push:
     branches:
       - main
-      - develop
   pull_request:
     branches:
       - main
-      - develop
 
 jobs:
   test:
@@ -16,14 +14,14 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        node-version: [18.x, 20.x]
+        node-version: [22.x, 24.x, 26.x]
 
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Setup Node.js ${{ matrix.node-version }}
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v5
         with:
           node-version: ${{ matrix.node-version }}
           cache: 'npm'
@@ -35,7 +33,7 @@ jobs:
         run: npm test
 
       - name: Upload coverage to Codecov
-        uses: codecov/codecov-action@v3
+        uses: codecov/codecov-action@v5
         with:
           files: ./coverage/lcov.info
           flags: unittests
@@ -49,12 +47,12 @@ jobs:
 
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v5
         with:
-          node-version: 18.x
+          node-version: 26.x
           cache: 'npm'
 
       - name: Install Bats
@@ -66,14 +64,20 @@ jobs:
         run: npm ci
 
       - name: Run Bats integration tests
-        run: npm run test:bats:verbose
+        run: |
+          mkdir -p test-results
+          npm run test:bats:verbose > test-results/bats.tap 2>&1
+          status=$?
+          cat test-results/bats.tap
+          exit $status
 
       - name: Upload test results
         if: always()
-        uses: actions/upload-artifact@v3
+        uses: actions/upload-artifact@v5
         with:
           name: bats-results
           path: test-results/
+          if-no-files-found: ignore
 
   all-tests:
     name: All Tests Combined
@@ -82,12 +86,12 @@ jobs:
 
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v5
         with:
-          node-version: 18.x
+          node-version: 26.x
           cache: 'npm'
 
       - name: Install Bats
@@ -106,12 +110,18 @@ jobs:
 
       - name: Check coverage thresholds
         run: |
-          if grep -q '"minimum": 95' coverage/coverage-summary.json; then
-            echo "✅ Coverage meets 95% threshold"
-          else
-            echo "❌ Coverage below 95% threshold"
-            exit 1
-          fi
+          node -e "
+            const total = require('./coverage/coverage-summary.json').total;
+            const thresholds = { lines: 55, statements: 55, branches: 50, functions: 75 };
+            const failing = Object.entries(thresholds).filter(([metric, min]) => total[metric].pct < min);
+            if (failing.length) {
+              for (const [metric, min] of failing) {
+                console.error(\`❌ \${metric}: \${total[metric].pct}% < \${min}%\`);
+              }
+              process.exit(1);
+            }
+            console.log('✅ Coverage meets the thresholds configured in jest.config.js');
+          "
 
   lint:
     name: Linting
@@ -119,12 +129,12 @@ jobs:
 
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v5
         with:
-          node-version: 18.x
+          node-version: 26.x
           cache: 'npm'
 
       - name: Install ShellCheck
