@@ -66,8 +66,10 @@ jobs:
       - name: Run Bats integration tests
         run: |
           mkdir -p test-results
+          set +e
           npm run test:bats:verbose > test-results/bats.tap 2>&1
           status=$?
+          set -e
           cat test-results/bats.tap
           exit $status
 
