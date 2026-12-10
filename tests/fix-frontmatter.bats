@@ -17,7 +17,7 @@ created_date: 01/15/2025
 ---"
 
   run node scripts/fix/fix-frontmatter.js "$TEST_TMPDIR/bad-date.yaml"
-  [ $? -eq 0 ]
+  [ "$status" -eq 0 ]
   grep -q "2025-01-15" "$TEST_TMPDIR/bad-date.yaml"
 }
 
@@ -48,7 +48,7 @@ tags: code-review
 ---"
 
   run node scripts/fix/fix-frontmatter.js "$TEST_TMPDIR/tags-string.yaml"
-  [ $? -eq 0 ]
+  [ "$status" -eq 0 ]
 }
 
 @test "should normalize tag casing" {
@@ -68,17 +68,17 @@ tags: [a, b, c, d, e, f, g, h, i, j]
 ---"
 
   run node scripts/fix/fix-frontmatter.js "$TEST_TMPDIR/too-many.yaml"
-  [ $? -eq 0 ]
+  [ "$status" -eq 0 ]
 }
 
 @test "should convert owners to array" {
   create_test_file "owners-string.yaml" "---
 file_type: agent
-owners: @user1
+owners: '@user1'
 ---"
 
   run node scripts/fix/fix-frontmatter.js "$TEST_TMPDIR/owners-string.yaml"
-  [ $? -eq 0 ]
+  [ "$status" -eq 0 ]
 }
 
 @test "should dry-run without writing" {
@@ -126,19 +126,19 @@ status: active
 
 @test "should exit 2 for missing file" {
   run node scripts/fix/fix-frontmatter.js "$TEST_TMPDIR/nonexistent.yaml"
-  [ $? -eq 2 ]
+  [ "$status" -eq 2 ]
 }
 
 @test "should exit 3 for no file specified" {
   run node scripts/fix/fix-frontmatter.js
-  [ $? -eq 3 ]
+  [ "$status" -eq 3 ]
 }
 
 @test "should exit 1 for invalid YAML" {
   create_test_file "invalid.yaml" "not: valid: yaml:"
 
   run node scripts/fix/fix-frontmatter.js "$TEST_TMPDIR/invalid.yaml"
-  [ $? -eq 1 ]
+  [ "$status" -eq 1 ]
 }
 
 @test "should preserve content after frontmatter" {
@@ -177,7 +177,7 @@ tags: [Code_Review, Security Analysis]
 ---"
 
   run node scripts/fix/fix-frontmatter.js "$TEST_TMPDIR/multi-fix.yaml"
-  [ $? -eq 0 ]
+  [ "$status" -eq 0 ]
 
   # Check at least one fix was applied
   ! grep -q "ACTIVE" "$TEST_TMPDIR/multi-fix.yaml"

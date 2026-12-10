@@ -71,17 +71,17 @@ last_updated: 2025-01-01
 
 @test "should exit 2 for missing file" {
   run node scripts/validation/sync-frontmatter-dates.js "$TEST_TMPDIR/nonexistent.yaml"
-  [ $? -eq 2 ]
+  [ "$status" -eq 2 ]
 }
 
 @test "should exit 3 for no file specified" {
   run node scripts/validation/sync-frontmatter-dates.js
-  [ $? -eq 3 ]
+  [ "$status" -eq 3 ]
 }
 
 @test "should exit 1 for invalid frontmatter" {
   create_test_file "invalid.yaml" "not: frontmatter: here"
 
   run node scripts/validation/sync-frontmatter-dates.js "$TEST_TMPDIR/invalid.yaml"
-  [ $? -eq 1 ]
+  [ "$status" -eq 1 ]
 }

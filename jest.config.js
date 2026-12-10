@@ -14,7 +14,7 @@ export default {
     '!jest.config.js'
   ],
   coverageDirectory: 'coverage',
-  coverageReporters: ['text', 'text-summary', 'html', 'lcov', 'json'],
+  coverageReporters: ['text', 'text-summary', 'html', 'lcov', 'json', 'json-summary'],
   coveragePathIgnorePatterns: ['/node_modules/', '/coverage/', '/dist/'],
   coverageThreshold: {
     global: {

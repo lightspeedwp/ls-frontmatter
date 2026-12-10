@@ -1,6 +1,6 @@
-import { validateFrontmatter, formatValidationResult } from '../scripts/validation/validate-frontmatter.js';
-import { getChangedFiles, validateChangedFiles } from '../scripts/validation/validate-frontmatter-changed.js';
-import { getTodayDate, syncFrontmatterDates } from '../scripts/validation/sync-frontmatter-dates.js';
+import { validateFrontmatter, formatValidationResult } from '../validation/validate-frontmatter.js';
+import { getChangedFiles, validateChangedFiles } from '../validation/validate-frontmatter-changed.js';
+import { getTodayDate, syncFrontmatterDates } from '../validation/sync-frontmatter-dates.js';
 import { readFileSync, writeFileSync, unlinkSync } from 'fs';
 import { join } from 'path';
 import { tmpdir } from 'os';

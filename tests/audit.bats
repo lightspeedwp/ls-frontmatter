@@ -24,7 +24,7 @@ description: Test
 
 @test "should count valid files" {
   mkdir -p "$TEST_TMPDIR/audit-test"
-  cp __tests__/fixtures/valid-agent.yaml "$TEST_TMPDIR/audit-test/valid.yaml"
+  cp scripts/__tests__/fixtures/valid-agent.yaml "$TEST_TMPDIR/audit-test/valid.yaml"
 
   run node scripts/audit/audit-frontmatter.js "$TEST_TMPDIR/audit-test"
   [[ $output =~ "valid" ]] || [[ $output =~ "Valid" ]]
@@ -32,15 +32,15 @@ description: Test
 
 @test "should detect invalid files" {
   mkdir -p "$TEST_TMPDIR/audit-test"
-  cp __tests__/fixtures/invalid-agent.yaml "$TEST_TMPDIR/audit-test/invalid.yaml"
+  cp scripts/__tests__/fixtures/invalid-agent.yaml "$TEST_TMPDIR/audit-test/invalid.yaml"
 
   run node scripts/audit/audit-frontmatter.js "$TEST_TMPDIR/audit-test"
-  [ $? -eq 1 ]
+  [ "$status" -eq 1 ]
 }
 
 @test "should output JSON format" {
   mkdir -p "$TEST_TMPDIR/audit-test2"
-  cp __tests__/fixtures/valid-agent.yaml "$TEST_TMPDIR/audit-test2/test.yaml"
+  cp scripts/__tests__/fixtures/valid-agent.yaml "$TEST_TMPDIR/audit-test2/test.yaml"
 
   run node scripts/audit/audit-frontmatter.js "$TEST_TMPDIR/audit-test2" --json
   [[ $output =~ "totalFiles" ]] || [[ $output =~ "{" ]]
@@ -48,7 +48,7 @@ description: Test
 
 @test "should export JSON report" {
   mkdir -p "$TEST_TMPDIR/audit-test3"
-  cp __tests__/fixtures/valid-agent.yaml "$TEST_TMPDIR/audit-test3/test.yaml"
+  cp scripts/__tests__/fixtures/valid-agent.yaml "$TEST_TMPDIR/audit-test3/test.yaml"
 
   node scripts/audit/audit-frontmatter.js "$TEST_TMPDIR/audit-test3" --export "$TEST_TMPDIR/report.json"
 
@@ -58,20 +58,20 @@ description: Test
 
 @test "should skip node_modules directory" {
   mkdir -p "$TEST_TMPDIR/audit-test4/node_modules"
-  cp __tests__/fixtures/valid-agent.yaml "$TEST_TMPDIR/audit-test4/real.yaml"
+  cp scripts/__tests__/fixtures/valid-agent.yaml "$TEST_TMPDIR/audit-test4/real.yaml"
 
   run node scripts/audit/audit-frontmatter.js "$TEST_TMPDIR/audit-test4"
   # Should only find 1 file (the real one), not any in node_modules
-  [ $? -eq 0 ]
+  [ "$status" -eq 0 ]
 }
 
 @test "should skip hidden directories" {
   mkdir -p "$TEST_TMPDIR/audit-test5/.git"
-  cp __tests__/fixtures/valid-agent.yaml "$TEST_TMPDIR/audit-test5/real.yaml"
+  cp scripts/__tests__/fixtures/valid-agent.yaml "$TEST_TMPDIR/audit-test5/real.yaml"
 
   run node scripts/audit/audit-frontmatter.js "$TEST_TMPDIR/audit-test5"
   # Should only find 1 file (the real one), not any in .git
-  [ $? -eq 0 ]
+  [ "$status" -eq 0 ]
 }
 
 @test "should find markdown files with frontmatter" {
@@ -91,7 +91,7 @@ EOF
 
 @test "should exit 0 if all valid" {
   mkdir -p "$TEST_TMPDIR/audit-test7"
-  cp __tests__/fixtures/valid-agent.yaml "$TEST_TMPDIR/audit-test7/valid.yaml"
+  cp scripts/__tests__/fixtures/valid-agent.yaml "$TEST_TMPDIR/audit-test7/valid.yaml"
 
   node scripts/audit/audit-frontmatter.js "$TEST_TMPDIR/audit-test7"
   [ $? -eq 0 ]
@@ -99,15 +99,15 @@ EOF
 
 @test "should exit 1 if files invalid" {
   mkdir -p "$TEST_TMPDIR/audit-test8"
-  cp __tests__/fixtures/invalid-agent.yaml "$TEST_TMPDIR/audit-test8/invalid.yaml"
+  cp scripts/__tests__/fixtures/invalid-agent.yaml "$TEST_TMPDIR/audit-test8/invalid.yaml"
 
   run node scripts/audit/audit-frontmatter.js "$TEST_TMPDIR/audit-test8"
-  [ $? -eq 1 ]
+  [ "$status" -eq 1 ]
 }
 
 @test "should exit 2 for missing directory" {
   run node scripts/audit/audit-frontmatter.js "$TEST_TMPDIR/nonexistent"
-  [ $? -eq 2 ]
+  [ "$status" -eq 2 ]
 }
 
 @test "should work with current directory" {

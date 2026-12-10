@@ -59,7 +59,7 @@ When updating prompts:
 ## Testing Prompts
 
 Prompts are tested through:
-- Jest unit tests (`__tests__/`)
+- Jest unit tests (`scripts/__tests__/`)
 - Bats integration tests (`tests/`)
 - Manual skill invocation
 

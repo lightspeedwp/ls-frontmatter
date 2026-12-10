@@ -7,7 +7,7 @@ import {
   normalizeTag,
   fixFrontmatter,
   formatFixResult
-} from '../scripts/fix/fix-frontmatter.js';
+} from '../fix/fix-frontmatter.js';
 
 const fixturesDir = join(process.cwd(), '__tests__/fixtures');
 const tempDir = tmpdir();

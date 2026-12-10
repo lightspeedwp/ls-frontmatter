@@ -1,4 +1,4 @@
-import { findYamlFiles, auditFrontmatter, formatAuditReport } from '../scripts/audit/audit-frontmatter.js';
+import { findYamlFiles, auditFrontmatter, formatAuditReport } from '../audit/audit-frontmatter.js';
 import { writeFileSync, mkdirSync, unlinkSync, rmdirSync, readdirSync } from 'fs';
 import { join } from 'path';
 import { tmpdir } from 'os';
