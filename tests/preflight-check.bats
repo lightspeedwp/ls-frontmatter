@@ -23,7 +23,7 @@ teardown() {
 }
 
 @test "should check for test fixtures directory" {
-  [ -d __tests__/fixtures ]
+  [ -d scripts/__tests__/fixtures ]
 }
 
 @test "should check for test helper functions" {
@@ -50,14 +50,14 @@ teardown() {
 }
 
 @test "should verify test fixtures exist" {
-  [ -f __tests__/fixtures/valid-agent.yaml ]
-  [ -f __tests__/fixtures/invalid-agent.yaml ]
+  [ -f scripts/__tests__/fixtures/valid-agent.yaml ]
+  [ -f scripts/__tests__/fixtures/invalid-agent.yaml ]
 }
 
 @test "should verify valid fixture is valid YAML" {
-  node -e "const YAML = require('yaml'); YAML.parse(require('fs').readFileSync('__tests__/fixtures/valid-agent.yaml', 'utf-8'))" 2>/dev/null
+  node -e "const YAML = require('yaml'); YAML.parse(require('fs').readFileSync('scripts/__tests__/fixtures/valid-agent.yaml', 'utf-8'))" 2>/dev/null
 }
 
 @test "should verify invalid fixture is valid YAML" {
-  node -e "const YAML = require('yaml'); YAML.parse(require('fs').readFileSync('__tests__/fixtures/invalid-agent.yaml', 'utf-8'))" 2>/dev/null
+  node -e "const YAML = require('yaml'); YAML.parse(require('fs').readFileSync('scripts/__tests__/fixtures/invalid-agent.yaml', 'utf-8'))" 2>/dev/null
 }

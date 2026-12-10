@@ -1,4 +1,4 @@
-import { validateChangedFiles, formatResults } from '../scripts/validation/validate-frontmatter-changed.js';
+import { validateChangedFiles, formatResults } from '../validation/validate-frontmatter-changed.js';
 import { writeFileSync, mkdirSync, unlinkSync, rmdirSync } from 'fs';
 import { join } from 'path';
 import { tmpdir } from 'os';

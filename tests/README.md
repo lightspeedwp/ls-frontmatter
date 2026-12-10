@@ -99,7 +99,7 @@ teardown() {
 }
 
 @test "should validate a valid file" {
-  cp __tests__/fixtures/valid-agent.yaml "$TEST_TMPDIR/agent.yaml"
+  cp scripts/__tests__/fixtures/valid-agent.yaml "$TEST_TMPDIR/agent.yaml"
   run_validation "$TEST_TMPDIR/agent.yaml"
   [ $? -eq 0 ]
 }
@@ -123,7 +123,7 @@ Test names describe what's being tested:
 
 ### Best Practices
 
-1. **Use fixtures** — Copy valid/invalid from `__tests__/fixtures/`
+1. **Use fixtures** — Copy valid/invalid from `scripts/__tests__/fixtures/`
 2. **Setup/teardown properly** — Create temp dir in setup, clean in teardown
 3. **Test one thing** — Each test validates one specific behavior
 4. **Use assertions** — Check exit codes, file existence, file content
@@ -175,7 +175,7 @@ npm run test:bats
 
 ### Tests fail locally but pass in CI
 - Check Node version: `node --version` (should be 18+)
-- Verify fixtures exist: `ls __tests__/fixtures/`
+- Verify fixtures exist: `ls scripts/__tests__/fixtures/`
 - Clean and reinstall: `rm -rf node_modules && npm install`
 
 ### Fixture file not found

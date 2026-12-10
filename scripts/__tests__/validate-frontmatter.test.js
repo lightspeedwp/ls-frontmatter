@@ -3,7 +3,7 @@ import { join } from 'path';
 import YAML from 'yaml';
 import Ajv from 'ajv';
 
-const fixturesDir = join(process.cwd(), '__tests__/fixtures');
+const fixturesDir = join(process.cwd(), 'scripts/__tests__/fixtures');
 
 describe('Frontmatter Validation', () => {
   let ajv;

@@ -69,7 +69,7 @@ check_file "package.json" "Package configuration"
 check_file "jest.config.js" "Jest configuration"
 check_file ".batsrc" "Bats configuration"
 check_dir "__tests__" "Jest tests directory"
-check_dir "__tests__/fixtures" "Test fixtures directory"
+check_dir "scripts/__tests__/fixtures" "Test fixtures directory"
 check_dir "tests" "Bats tests directory"
 check_dir "scripts" "Scripts directory"
 check_dir "scripts/validation" "Validation scripts"
@@ -79,8 +79,8 @@ echo ""
 
 # Test fixtures
 echo "Checking test fixtures..."
-check_file "__tests__/fixtures/valid-agent.yaml" "Valid agent fixture"
-check_file "__tests__/fixtures/invalid-agent.yaml" "Invalid agent fixture"
+check_file "scripts/__tests__/fixtures/valid-agent.yaml" "Valid agent fixture"
+check_file "scripts/__tests__/fixtures/invalid-agent.yaml" "Invalid agent fixture"
 echo ""
 
 # Test helpers
